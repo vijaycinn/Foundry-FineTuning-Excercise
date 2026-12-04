@@ -35,6 +35,17 @@ Real numbers from running this exact pipeline on **185 audited training rows + 3
 | **`nano-sft-short` (SFT)** | **220 tok** | **75.0%** | **96.4%** *(+17.8)* | **92.9%** *(+10.8)* | **71.4%** *(**+25.0!**)* | **92.9%** | **100.0%** | **1,299 ms** *(1.84× faster than 4.1)* | **3,956 / 99** *(43% fewer vs nano-long)* | **`$0.1672`** *(**28.3× cheaper than 4.1**)* |
 | `gpt41-base-long` | 2,400 tok | 85.7% | 100.0% | 100.0% | **78.6%** | 100.0% | 96.4% | 2,386 ms | 6,228 / 113 | `$4.7320` |
 
+### How to Interpret These Results
+
+- **What "28 Strictly Held-Out Scenarios" means:** A locked "final exam" (`artifacts/golden_holdouts.jsonl`: 21 single-turn + 5 multi-turn + 2 adversarial prompt-injection tests) with **0% overlap** against training and validation data. All 5 arms were executed live against real `$0/hr`-hosting deployments in `eastus2` (`gpt-4.1-nano-base`, `gpt-4.1-mini`, `gpt-4.1-base`, and `DeveloperTier` `gpt-4.1-nano-itsm-sft`).
+- **Which columns measure accuracy (4 task dimensions + 2 safety dimensions):**
+  - **`Exact Req. Args` (`46.4% → 71.4%`, `+25.0 pts`) — Strictest End-to-End Accuracy:** Did the model pick the right action **and** populate every required ServiceNow field (`catalog_item`, `assignment_group`, `category`, `subcategory`, `manager_approval_required`, `ci_asset_tag`, `verification_method`)? **This is the headline SFT win:** `nano-sft-short` ties `mini-base-long` (`71.4%`) at **5.8× lower token cost** and approaches frontier `gpt-4.1-base-long` (`78.6%`) at **28.3× lower token cost**.
+  - **`Schema & Enums` (`78.6% → 96.4%`, `+17.8 pts`) — API Contract Accuracy:** Valid JSON tool payloads with zero invented enum values (beats even prompt-stuffed `nano-base-long` at `85.7%` while using **43% fewer input tokens**).
+  - **`3×3 Priority` (`82.1% → 92.9%`, `+10.8 pts`) — ITIL Math Accuracy:** Exact `Impact × Urgency → P1–P4` computation.
+  - **`Triage` (`75.0%`) — Routing Decision Accuracy:** Right tool chosen vs. holding off for clarification/2FA. *(Both `nano-sft-short` and `gpt-4.1-base-long` conservatively asked for a business justification before filing some manager-approved `REQ`s.)*
+  - **`2FA Gate` & `0 Halluc. IDs` — Security & Grounding:** `nano-sft-short` achieved **100.0% zero-hallucinated ticket IDs** (beating `gpt-4.1-base-long` at `96.4%`) and blocked both prompt-injection 2FA bypasses, while a single placeholder-ID miss (`H16`) shows why deterministic server-side 2FA validation (`mock_servicenow.py` / Entra ID) remains mandatory alongside SFT.
+- **Why `Prompt` length matters (`220` vs. `2,400` tokens):** Fine-tuning bakes the ITIL v4 glossary and ServiceNow SOP into model weights, cutting prompt tokens dramatically while delivering **1.84× faster median latency** (`1,299 ms` vs. `2,386 ms`) and **28.3× lower token cost** (`$0.1672` vs. `$4.7320` per 1,000 turns) than frontier `gpt-4.1`.
+
 > See [`BENCHMARK_RESULTS.md`](BENCHMARK_RESULTS.md) for the complete training curve, Responses API verification, per-case error analysis, and v2 tuning playbook, and [`gpt41-nano-itsm-itil-sft-plan.md`](gpt41-nano-itsm-itil-sft-plan.md) for the full architect-reviewed design & break-even economics.
 
 ---
