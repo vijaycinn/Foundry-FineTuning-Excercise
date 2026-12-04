@@ -56,6 +56,7 @@ Real numbers from running this exact pipeline on **185 audited training rows + 3
 | File | Purpose |
 |---|---|
 | `AGENTS.md` | Machine-readable replication contract for AI coding agents (pre-flight, gates, commands, gotchas) |
+| `TEST_PROMPTS.md` | Copy-paste trained system prompt, Foundry Playground instructions, and 8 high-signal live test prompts |
 | `gpt41-nano-itsm-itil-sft-plan.md` | Full v3 Architect-Reviewed architecture, cost break-even model, and risk register |
 | `BENCHMARK_RESULTS.md` | Verified live Epoch 1–3 validation curve, 5-arm benchmark metrics, and error analysis |
 | `.env.example` | Environment variable template (copy to `.env`, never commit `.env`) |
@@ -186,16 +187,19 @@ python eval_and_demo.py --mode eval `
   --out-dir .\artifacts\eval_live
 ```
 
-### Phase 3 — Live Interactive Chat Demo (Zero Extra Azure Infra)
+### Phase 3 — Live Interactive Chat Demo & Foundry Playground Testing (Zero Extra Azure Infra)
 
-Test your fine-tuned agent interactively (or side-by-side vs. base `gpt-4.1-nano` and frontier `gpt-4.1`) with live stateful `ServiceNowMock` tool execution and real-time latency, token, and `$/1K turns` readouts:
+> **Full Step-by-Step Testing Instructions & Copy-Paste System Prompt:** Open **[`TEST_PROMPTS.md`](TEST_PROMPTS.md)** for all 3 testing modes (Foundry Model Playground side-by-side, Foundry Prompt Agent with Function tools, and local CLI interactive chat + 5-arm benchmark), the exact verbatim ~220-token trained system prompt, 8 high-signal ITSM/ITIL test prompts, and a pass/fail scorecard.
+
+Quick-run local interactive chat (live stateful `ServiceNowMock` tool execution + real-time latency, tokens, and `$/1K turns`):
 
 ```powershell
+# Load .env and activate .venv first (see Phase 0)
 python eval_and_demo.py --mode chat --deployment gpt-4.1-nano-itsm-sft
 python eval_and_demo.py --mode chat --compare gpt-4.1-nano-base,gpt-4.1-nano-itsm-sft,gpt-4.1-base
 ```
 
-You can also open `gpt-4.1-nano-itsm-sft` directly in **Microsoft Foundry Model Playground** side-by-side against `gpt-4.1-nano-base` (paste `artifacts\itsm_itil_system_prompt_short.txt` as the system message to preserve train-serve parity).
+For zero-code portal testing, follow **Test Mode 1 (Model Playground)** or **Test Mode 2 (Prompt Agent)** in [`TEST_PROMPTS.md`](TEST_PROMPTS.md).
 
 ### Phase 4 — Budget Alerts & Safe Teardown
 
