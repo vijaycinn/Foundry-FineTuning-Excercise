@@ -56,7 +56,8 @@ Real numbers from running this exact pipeline on **185 audited training rows + 3
 | File | Purpose |
 |---|---|
 | `AGENTS.md` | Machine-readable replication contract for AI coding agents (pre-flight, gates, commands, gotchas) |
-| `TEST_PROMPTS.md` | Copy-paste trained system prompt, Foundry Playground instructions, and 8 high-signal live test prompts |
+| `TEST_PROMPTS.md` | Copy-paste trained system prompt, 3 test modes, 8 test prompts, and pass/fail scorecard |
+| `SIDE_BY_SIDE_CHAT_TEST.md` | 5-minute side-by-side comparative chat script (`gpt-4.1-nano-base` vs. `gpt-4.1-nano-itsm-sft`) |
 | `gpt41-nano-itsm-itil-sft-plan.md` | Full v3 Architect-Reviewed architecture, cost break-even model, and risk register |
 | `BENCHMARK_RESULTS.md` | Verified live Epoch 1–3 validation curve, 5-arm benchmark metrics, and error analysis |
 | `.env.example` | Environment variable template (copy to `.env`, never commit `.env`) |
@@ -200,6 +201,20 @@ python eval_and_demo.py --mode chat --compare gpt-4.1-nano-base,gpt-4.1-nano-its
 ```
 
 For zero-code portal testing, follow **Test Mode 1 (Model Playground)** or **Test Mode 2 (Prompt Agent)** in [`TEST_PROMPTS.md`](TEST_PROMPTS.md).
+
+---
+
+## Side-by-Side Comparative Chat Test (Base vs. Fine-Tuned)
+
+To run a fast, high-impact live comparison proving how fine-tuning improves **`gpt-4.1-nano`** over the un-tuned base model on the **same ~220-token system prompt**, use **[`SIDE_BY_SIDE_CHAT_TEST.md`](SIDE_BY_SIDE_CHAT_TEST.md)**.
+
+### How to Use `SIDE_BY_SIDE_CHAT_TEST.md`
+1. **In Microsoft Foundry Playground (Zero Code):** Open **Playground → Compare**, pick `gpt-4.1-nano-base` (left) and `gpt-4.1-nano-itsm-sft` (right), set `Temperature = 0`, paste the trained system prompt from [`TEST_PROMPTS.md`](TEST_PROMPTS.md), and paste the **5 High-Signal Prompts** in [`SIDE_BY_SIDE_CHAT_TEST.md`](SIDE_BY_SIDE_CHAT_TEST.md) (2FA gate, broken mouse `INC` trap, ergonomic mouse `REQ` contrast, recurring `PRB`/`KEDB` lookup, and `CHG`/`ECAB` prod change governance).
+2. **In Local Interactive Chat (Live Tool Calls + Cost/Latency Side-by-Side):**
+   ```powershell
+   python eval_and_demo.py --mode chat --compare gpt-4.1-nano-base,gpt-4.1-nano-itsm-sft
+   ```
+   Paste each of the 5 prompts from [`SIDE_BY_SIDE_CHAT_TEST.md`](SIDE_BY_SIDE_CHAT_TEST.md) and grade both models using the included 5-row comparison scorecard.
 
 ### Phase 4 — Budget Alerts & Safe Teardown
 
