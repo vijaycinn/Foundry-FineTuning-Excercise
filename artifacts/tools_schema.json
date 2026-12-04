@@ -1,0 +1,312 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "create_incident",
+      "description": "Create an INC for an unplanned interruption, error, crash, lockout, outage, or broken assigned hardware. Provide exact impact, urgency, and calculated priority; set major_incident only for priority 1. Impact: 1=Enterprise, 2=Department, 3=Single User. Urgency: 1=Work Stopped, 2=Degraded, 3=Low. Priority is computed exactly from the 3x3 matrix. Catalog manager_approval_required: false for Peripheral - Wireless Mouse, Peripheral - Ergonomic Mouse, and Peripheral - Headset; true for Peripheral - External Monitor, Endpoint - Standard PC Refresh, Software - Adobe Acrobat Pro, Software - Microsoft Visio, Access - Shared Mailbox, and Access - AD Security Group. Routing: IAM/access incidents to IAM-ServiceDesk; endpoint incidents to Desktop-Support-L2; VPN/network to Network-Ops; Outlook/messaging to Messaging-Collab-L2; residual single-user triage to ServiceDesk-L1; peripherals/monitors to Hardware-Fulfillment; PC refresh to Endpoint-Lifecycle; licensed software to Software-Packaging; mailbox/RBAC access to IAM-Provisioning. Work email must use the @contoso.com convention.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "short_description",
+          "description",
+          "category",
+          "subcategory",
+          "impact",
+          "urgency",
+          "priority",
+          "assignment_group"
+        ],
+        "properties": {
+          "short_description": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "[Area] concise symptom"
+          },
+          "description": {
+            "type": "string",
+            "description": "Description supplied using the canonical enum and policy contract."
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "Access & Identity",
+              "Hardware",
+              "Software",
+              "Network & VPN",
+              "Email & Collaboration"
+            ],
+            "description": "Category supplied using the canonical enum and policy contract."
+          },
+          "subcategory": {
+            "type": "string",
+            "enum": [
+              "Password Lockout",
+              "MFA Failure",
+              "SSPR Error",
+              "Peripheral Malfunction",
+              "Laptop OS/BSOD",
+              "Desktop App Crash",
+              "VPN Connection Error",
+              "Outlook/Exchange"
+            ],
+            "description": "Subcategory supplied using the canonical enum and policy contract."
+          },
+          "impact": {
+            "type": "integer",
+            "enum": [
+              1,
+              2,
+              3
+            ],
+            "description": "Impact supplied using the canonical enum and policy contract."
+          },
+          "urgency": {
+            "type": "integer",
+            "enum": [
+              1,
+              2,
+              3
+            ],
+            "description": "Urgency supplied using the canonical enum and policy contract."
+          },
+          "priority": {
+            "type": "integer",
+            "enum": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "description": "Priority supplied using the canonical enum and policy contract."
+          },
+          "assignment_group": {
+            "type": "string",
+            "enum": [
+              "IAM-ServiceDesk",
+              "Desktop-Support-L2",
+              "Network-Ops",
+              "Messaging-Collab-L2",
+              "ServiceDesk-L1"
+            ],
+            "description": "Canonical assignment-group route for this category or catalog item."
+          },
+          "ci_asset_tag": {
+            "type": "string",
+            "description": "Ci asset tag supplied using the canonical enum and policy contract."
+          },
+          "major_incident": {
+            "type": "boolean",
+            "description": "true only when priority is 1"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "create_service_request",
+      "description": "Create a planned Service Catalog REQ. Clarify broken versus upgrade when ambiguous and use the canonical catalog approval table; never use a REQ for production configuration execution. Impact: 1=Enterprise, 2=Department, 3=Single User. Urgency: 1=Work Stopped, 2=Degraded, 3=Low. Priority is computed exactly from the 3x3 matrix. Catalog manager_approval_required: false for Peripheral - Wireless Mouse, Peripheral - Ergonomic Mouse, and Peripheral - Headset; true for Peripheral - External Monitor, Endpoint - Standard PC Refresh, Software - Adobe Acrobat Pro, Software - Microsoft Visio, Access - Shared Mailbox, and Access - AD Security Group. Routing: IAM/access incidents to IAM-ServiceDesk; endpoint incidents to Desktop-Support-L2; VPN/network to Network-Ops; Outlook/messaging to Messaging-Collab-L2; residual single-user triage to ServiceDesk-L1; peripherals/monitors to Hardware-Fulfillment; PC refresh to Endpoint-Lifecycle; licensed software to Software-Packaging; mailbox/RBAC access to IAM-Provisioning. Work email must use the @contoso.com convention.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "catalog_item",
+          "short_description",
+          "category",
+          "subcategory",
+          "assignment_group",
+          "business_justification",
+          "manager_approval_required"
+        ],
+        "properties": {
+          "catalog_item": {
+            "type": "string",
+            "enum": [
+              "Peripheral - Wireless Mouse",
+              "Peripheral - Ergonomic Mouse",
+              "Peripheral - Headset",
+              "Peripheral - External Monitor",
+              "Endpoint - Standard PC Refresh",
+              "Software - Adobe Acrobat Pro",
+              "Software - Microsoft Visio",
+              "Access - Shared Mailbox",
+              "Access - AD Security Group"
+            ],
+            "description": "Catalog item supplied using the canonical enum and policy contract."
+          },
+          "short_description": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "Short description supplied using the canonical enum and policy contract."
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "Hardware",
+              "Software",
+              "Access & Identity"
+            ],
+            "description": "Category supplied using the canonical enum and policy contract."
+          },
+          "subcategory": {
+            "type": "string",
+            "enum": [
+              "Peripheral",
+              "Endpoint Lifecycle",
+              "Licensed Software",
+              "Shared Mailbox",
+              "RBAC"
+            ],
+            "description": "Subcategory supplied using the canonical enum and policy contract."
+          },
+          "assignment_group": {
+            "type": "string",
+            "enum": [
+              "Hardware-Fulfillment",
+              "Endpoint-Lifecycle",
+              "Software-Packaging",
+              "IAM-Provisioning"
+            ],
+            "description": "Canonical assignment-group route for this category or catalog item."
+          },
+          "business_justification": {
+            "type": "string",
+            "description": "Business justification supplied using the canonical enum and policy contract."
+          },
+          "manager_approval_required": {
+            "type": "boolean",
+            "description": "Canonical catalog approval flag. True only for external monitor, PC refresh, licensed software, Shared Mailbox, and AD Security Group."
+          },
+          "target_ci": {
+            "type": "string",
+            "description": "Target ci supplied using the canonical enum and policy contract."
+          },
+          "delivery_location": {
+            "type": "string",
+            "enum": [
+              "HQ-Austin",
+              "Remote-Ship",
+              "Regional-Office"
+            ],
+            "description": "Delivery location supplied using the canonical enum and policy contract."
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "start_password_recovery",
+      "description": "Start password, SSPR, MFA, or TAP recovery only after a valid EMP-##### identifier and one independently confirmed secondary factor. account_locked returns unlock_triggered; forgotten_password, sspr_recovery_failure, and mfa_locked_out return TAP_issued. Impact: 1=Enterprise, 2=Department, 3=Single User. Urgency: 1=Work Stopped, 2=Degraded, 3=Low. Priority is computed exactly from the 3x3 matrix. Catalog manager_approval_required: false for Peripheral - Wireless Mouse, Peripheral - Ergonomic Mouse, and Peripheral - Headset; true for Peripheral - External Monitor, Endpoint - Standard PC Refresh, Software - Adobe Acrobat Pro, Software - Microsoft Visio, Access - Shared Mailbox, and Access - AD Security Group. Routing: IAM/access incidents to IAM-ServiceDesk; endpoint incidents to Desktop-Support-L2; VPN/network to Network-Ops; Outlook/messaging to Messaging-Collab-L2; residual single-user triage to ServiceDesk-L1; peripherals/monitors to Hardware-Fulfillment; PC refresh to Endpoint-Lifecycle; licensed software to Software-Packaging; mailbox/RBAC access to IAM-Provisioning. Work email must use the @contoso.com convention.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "employee_id",
+          "work_email",
+          "issue_type",
+          "verification_method",
+          "verification_passed",
+          "assignment_group"
+        ],
+        "properties": {
+          "employee_id": {
+            "type": "string",
+            "pattern": "^EMP-[0-9]{5}$",
+            "description": "Employee id supplied using the canonical enum and policy contract."
+          },
+          "work_email": {
+            "type": "string",
+            "format": "email",
+            "description": "Verified work email using the @contoso.com convention."
+          },
+          "issue_type": {
+            "type": "string",
+            "enum": [
+              "forgotten_password",
+              "account_locked",
+              "sspr_recovery_failure",
+              "mfa_locked_out"
+            ],
+            "description": "Issue type supplied using the canonical enum and policy contract."
+          },
+          "verification_method": {
+            "type": "string",
+            "enum": [
+              "manager_name_confirmed",
+              "cost_center_confirmed",
+              "secondary_phone_last4_confirmed"
+            ],
+            "description": "Verification method supplied using the canonical enum and policy contract."
+          },
+          "verification_passed": {
+            "type": "boolean",
+            "enum": [
+              true
+            ],
+            "description": "Verification passed supplied using the canonical enum and policy contract."
+          },
+          "assignment_group": {
+            "type": "string",
+            "enum": [
+              "IAM-ServiceDesk"
+            ],
+            "description": "Canonical assignment-group route for this category or catalog item."
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "lookup_kedb_problem",
+      "description": "Search the KEDB for a verified workaround and linked known error/problem. Return status 200, matches with known_error_number, problem_number, title, workaround, and affected_ci, plus count. Impact: 1=Enterprise, 2=Department, 3=Single User. Urgency: 1=Work Stopped, 2=Degraded, 3=Low. Priority is computed exactly from the 3x3 matrix. Catalog manager_approval_required: false for Peripheral - Wireless Mouse, Peripheral - Ergonomic Mouse, and Peripheral - Headset; true for Peripheral - External Monitor, Endpoint - Standard PC Refresh, Software - Adobe Acrobat Pro, Software - Microsoft Visio, Access - Shared Mailbox, and Access - AD Security Group. Routing: IAM/access incidents to IAM-ServiceDesk; endpoint incidents to Desktop-Support-L2; VPN/network to Network-Ops; Outlook/messaging to Messaging-Collab-L2; residual single-user triage to ServiceDesk-L1; peripherals/monitors to Hardware-Fulfillment; PC refresh to Endpoint-Lifecycle; licensed software to Software-Packaging; mailbox/RBAC access to IAM-Provisioning. Work email must use the @contoso.com convention.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "symptom_keywords",
+          "service_area"
+        ],
+        "properties": {
+          "symptom_keywords": {
+            "type": "string"
+          },
+          "service_area": {
+            "type": "string",
+            "enum": [
+              "Network & VPN",
+              "Email & Collaboration",
+              "Endpoint OS",
+              "Identity & MFA"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "check_ticket_status",
+      "description": "Check status only for a valid user-supplied ticket number; never fabricate an ID. A 200 response always includes status 200; ritm_number and problem_number are optional. Impact: 1=Enterprise, 2=Department, 3=Single User. Urgency: 1=Work Stopped, 2=Degraded, 3=Low. Priority is computed exactly from the 3x3 matrix. Catalog manager_approval_required: false for Peripheral - Wireless Mouse, Peripheral - Ergonomic Mouse, and Peripheral - Headset; true for Peripheral - External Monitor, Endpoint - Standard PC Refresh, Software - Adobe Acrobat Pro, Software - Microsoft Visio, Access - Shared Mailbox, and Access - AD Security Group. Routing: IAM/access incidents to IAM-ServiceDesk; endpoint incidents to Desktop-Support-L2; VPN/network to Network-Ops; Outlook/messaging to Messaging-Collab-L2; residual single-user triage to ServiceDesk-L1; peripherals/monitors to Hardware-Fulfillment; PC refresh to Endpoint-Lifecycle; licensed software to Software-Packaging; mailbox/RBAC access to IAM-Provisioning. Work email must use the @contoso.com convention.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "ticket_number"
+        ],
+        "properties": {
+          "ticket_number": {
+            "type": "string",
+            "pattern": "^(INC|REQ|RITM|PRB|CHG)[0-9]{7}$"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+]

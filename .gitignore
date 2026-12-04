@@ -1,0 +1,23 @@
+# Python environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# Local secrets / environment configuration
+.env
+.env.local
+
+# Generated run outputs (contain subscription-specific file/job IDs)
+artifacts/synthetic_distilled/
+artifacts/synthetic_pilot/
+artifacts/packaged/
+artifacts/eval_live/
+submitted_jobs.json
+eval_report.json
+eval_report.md
+*.log
+.DS_Store
+Thumbs.db
